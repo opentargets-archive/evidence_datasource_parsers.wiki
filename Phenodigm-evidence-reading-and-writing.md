@@ -6,7 +6,8 @@ The Phenodigm data are located in the Google Cloud Storage in
 https://console.cloud.google.com/storage/browser/otar000-evidence_input/Phenodigm/?project=open-targets
 
 # Loading the Phenodigm data into SOLR
-Currently, we have access to a all the data index from a SOLR instance.
+Currently, we have access to all the SOLR data. Creating and running an instance of SOLR with the Phenodigm data is straightforward.
+
 First, create a directory on your local computer to store the documents.
 ```
 mkdir -p $HOME/Documents/data/phenodigm/mycores
