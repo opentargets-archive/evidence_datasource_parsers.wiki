@@ -20,4 +20,10 @@ Finally, start SOLR on a machine by pointing to the SOLR core that you have crea
 mkdir mycores
 $ docker run -p 8983:8983 -v $HOME/Documents/data/phenodigm/mycores:/opt/solr/server/solr/mycores solr:5
 ```
-From this point, you'll be able to query the data directly from SOLR.
+From this point, you'll be able to query the data directly from SOLR like in this simple example:
+```
+curl http://localhost:8983/solr/phenodigm/query -d '
+{
+  query:"*"
+}'
+```
