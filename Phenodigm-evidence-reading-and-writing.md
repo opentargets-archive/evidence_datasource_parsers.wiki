@@ -7,10 +7,17 @@ https://console.cloud.google.com/storage/browser/otar000-evidence_input/Phenodig
 
 # Loading the Phenodigm data into SOLR
 Currently, we have access to a all the data index from a SOLR instance.
+First, create a directory on your local computer to store the documents.
+```
+mkdir -p $HOME/Documents/data/phenodigm/mycores
+```
+Then, copy the latest solr index there
+```
+cp -r phenodigm2_v20171129-0 $HOME/Documents/data/phenodigm/mycores/
+```
+Finally, start SOLR on a machine by pointing to the SOLR core that you have created.
 ```
 mkdir mycores
-$ docker run --user root -v $PWD/mycores:/opt/solr/server/solr/mycores solr:6 /bin/chown -R solr:solr /opt/solr/server/solr/
-$ docker run -v "$PWD/mycores:/opt/solr/server/solr/mycores" solr:6 /bin/cp -r /opt/solr/server/solr/configsets/data_driven_schema_configs /opt/solr/server/solr/mycores/core1
-$ docker run -v "$PWD/mycores:/opt/solr/server/solr/mycores" solr:6 /bin/touch /opt/solr/server/solr/mycores/core1/core.properties
+$ docker run -p 8983:8983 -v $HOME/Documents/data/phenodigm/mycores:/opt/solr/server/solr/mycores solr:5
 ```
-
+From this point, you'll be able to query the data directly from SOLR.
