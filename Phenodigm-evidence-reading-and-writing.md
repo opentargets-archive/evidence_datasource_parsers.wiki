@@ -13,11 +13,11 @@ First, create a directory on your local computer to store the documents.
 mkdir -p $HOME/Documents/data/phenodigm/mycores
 ```
 Then, copy the latest solr index there
-```bash
+```sh
 cp -r phenodigm2_v20171129-0 $HOME/Documents/data/phenodigm/mycores/
 ```
 Finally, start SOLR on a machine by pointing to the SOLR core that you have created.
-```bash
+```zsh
 mkdir mycores
 $ docker run -p 8983:8983 -v $HOME/Documents/data/phenodigm/mycores:/opt/solr/server/solr/mycores solr:5
 ```
