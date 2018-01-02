@@ -9,20 +9,20 @@ https://console.cloud.google.com/storage/browser/otar000-evidence_input/Phenodig
 Currently, we have access to all the SOLR data. Creating and running an instance of SOLR with the Phenodigm data is straightforward.
 
 First, create a directory on your local computer to store the documents.
-```
+```bash
 mkdir -p $HOME/Documents/data/phenodigm/mycores
 ```
 Then, copy the latest solr index there
-```
+```bash
 cp -r phenodigm2_v20171129-0 $HOME/Documents/data/phenodigm/mycores/
 ```
 Finally, start SOLR on a machine by pointing to the SOLR core that you have created.
-```
+```bash
 mkdir mycores
 $ docker run -p 8983:8983 -v $HOME/Documents/data/phenodigm/mycores:/opt/solr/server/solr/mycores solr:5
 ```
 From this point, you'll be able to query the data directly from SOLR like in this simple example:
-```
+```bash
 curl http://localhost:8983/solr/phenodigm/query -d '
 {
   query:"*"
