@@ -7,4 +7,10 @@ https://console.cloud.google.com/storage/browser/otar000-evidence_input/Phenodig
 
 # Loading the Phenodigm data into SOLR
 Currently, we have access to a all the data index from a SOLR instance.
+```
+mkdir mycores
+$ docker run --user root -v $PWD/mycores:/opt/solr/server/solr/mycores solr:6 /bin/chown -R solr:solr /opt/solr/server/solr/
+$ docker run -v "$PWD/mycores:/opt/solr/server/solr/mycores" solr:6 /bin/cp -r /opt/solr/server/solr/configsets/data_driven_schema_configs /opt/solr/server/solr/mycores/core1
+$ docker run -v "$PWD/mycores:/opt/solr/server/solr/mycores" solr:6 /bin/touch /opt/solr/server/solr/mycores/core1/core.properties
+```
 
