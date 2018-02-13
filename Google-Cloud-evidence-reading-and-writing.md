@@ -9,3 +9,9 @@ To generate the Gene2Phenotype evidence strings on the command line:
 ```{shell}
 python CommandLine.py --gene2phenotype
 ```
+
+To generate the GenomicsEnglandPanelApp evidence strings on the command line:
+
+```{shell}
+python CommandLine.py --genomicsengland
+```
