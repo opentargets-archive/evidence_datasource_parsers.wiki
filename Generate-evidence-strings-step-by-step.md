@@ -7,7 +7,7 @@ gcloud auth --project=open-targets login
 To generate the PheWAS Catalog evidence strings on the command line:
 
 ```sh
-python CommandLine.py --phewas --schema-version=1.2.7
+python CommandLine.py --phewas --schema-version=1.2.8
 ```
 
 To generate the Gene2Phenotype evidence strings on the command line:
