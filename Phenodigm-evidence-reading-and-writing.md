@@ -28,3 +28,57 @@ curl http://localhost:8983/solr/phenodigm/query -d '
   query:"*"
 }'
 ```
+The data model may change from release to release that requires adaptation of the code and is time consuming.
+To check what are the entities represented in the index, execute:
+```bash
+http://localhost:8983/solr/phenodigm/select?q=*:*&wt=json&indent=true&rows=0&facet=on&facet.field=type
+```
+This will return the number of documents per entity along with their names:
+```json
+{
+responseHeader: {
+status: 0,
+QTime: 272,
+params: {
+q: "*:*",
+facet.field: "type",
+indent: "true",
+rows: "0",
+wt: "json",
+facet: "on"
+}
+},
+response: {
+numFound: 6338905,
+start: 0,
+docs: [ ]
+},
+facet_counts: {
+facet_queries: { },
+facet_fields: {
+type: [
+"disease_model_summary",
+5751062,
+"ontology_ontology",
+415103,
+"gene",
+56175,
+"mouse_model",
+40540,
+"ontology",
+25582,
+"disease",
+18245,
+"disease_search",
+18245,
+"disease_gene_summary",
+13953
+]
+},
+facet_dates: { },
+facet_ranges: { },
+facet_intervals: { },
+facet_heatmaps: { }
+}
+}
+```
