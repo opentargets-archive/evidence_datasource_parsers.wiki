@@ -36,49 +36,33 @@ http://localhost:8983/solr/phenodigm/select?q=*:*&wt=json&indent=true&rows=0&fac
 This will return the number of documents per entity along with their names:
 ```json
 {
-responseHeader: {
-status: 0,
-QTime: 272,
-params: {
-q: "*:*",
-facet.field: "type",
-indent: "true",
-rows: "0",
-wt: "json",
-facet: "on"
-}
-},
-response: {
-numFound: 6338905,
-start: 0,
-docs: [ ]
-},
-facet_counts: {
-facet_queries: { },
-facet_fields: {
-type: [
-"disease_model_summary",
-5751062,
-"ontology_ontology",
-415103,
-"gene",
-56175,
-"mouse_model",
-40540,
-"ontology",
-25582,
-"disease",
-18245,
-"disease_search",
-18245,
-"disease_gene_summary",
-13953
-]
-},
-facet_dates: { },
-facet_ranges: { },
-facet_intervals: { },
-facet_heatmaps: { }
-}
+  "responseHeader":{
+    "status":0,
+    "QTime":43,
+    "params":{
+      "q":"*:*",
+      "facet.field":"type",
+      "indent":"true",
+      "rows":"0",
+      "wt":"json",
+      "facet":"on"}},
+  "response":{"numFound":6338905,"start":0,"docs":[]
+  },
+  "facet_counts":{
+    "facet_queries":{},
+    "facet_fields":{
+      "type":[
+        "disease_model_summary",5751062,
+        "ontology_ontology",415103,
+        "gene",56175,
+        "mouse_model",40540,
+        "ontology",25582,
+        "disease",18245,
+        "disease_search",18245,
+        "disease_gene_summary",13953]},
+    "facet_dates":{},
+    "facet_ranges":{},
+    "facet_intervals":{},
+    "facet_heatmaps":{}}
 }
 ```
