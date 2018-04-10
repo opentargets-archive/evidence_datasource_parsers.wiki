@@ -66,3 +66,9 @@ This will return the number of documents per entity along with their names:
     "facet_heatmaps":{}}
 }
 ```
+
+# Generating Phenodigm evidence
+```shell
+cd evidence_datasource_parsers/
+python CommandLine.py --phenodigm
+```
