@@ -66,11 +66,21 @@ This will return the number of documents per entity along with their names:
     "facet_heatmaps":{}}
 }
 ```
-# Get all the disease models for one disease
+# Get all the disease models for all or one disease
 This is an example query to return all the disease models for one disease (Carney Complex, type I) with a phenodgim score between [50, 100].
 ```shell
 http://localhost:8983/solr/phenodigm/select?q=disease_id:%22OMIM:160980%22%20AND%20%20disease_model_max_norm:[50%20TO%20100]&wt=json&indent=true&fq=type:disease_model_summary&start=0&size=20
 ```
+If you want the disease model for one specific gene and disease:
+```shell
+http://localhost:8983/solr/phenodigm/select?q=disease_id:%22OMIM:160980%22%20AND%20marker_symbol:%20%22Duox2%22%20AND%20%20disease_model_max_norm:[50%20TO%20100]&wt=json&indent=true&fq=type:disease_model_summary&start=0&size=20
+```
+
+If you want to know how many models have a score greater than or equal to 50
+```shell
+http://localhost:8983/solr/phenodigm/select?q=disease_model_max_norm:[50.0%20TO%20100]&wt=json&indent=true&fq=type:disease_model_summary&start=0&size=20
+```
+
 # Updating the mouse and human gene cache
 The first step before generating the evidence is to update the cache containing the mouse and human gene information. This is achieved by running the following command:
 ```shell
