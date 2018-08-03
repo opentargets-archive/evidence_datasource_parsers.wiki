@@ -66,9 +66,25 @@ This will return the number of documents per entity along with their names:
     "facet_heatmaps":{}}
 }
 ```
+# Get all the disease models for one disease
+This is an example query to return all the disease models for one disease (Carney Complex, type I) with a phenodgim score between [50, 100].
+```shell
+http://localhost:8983/solr/phenodigm/select?q=disease_id:%22OMIM:160980%22%20AND%20%20disease_model_max_norm:[50%20TO%20100]&wt=json&indent=true&fq=type:disease_model_summary&start=0&size=20
+```
+# Updating the mouse and human gene cache
+The first step before generating the evidence is to update the cache containing the mouse and human gene information. This is achieved by running the following command:
+```shell
+cd evidence_datasource_parsers/
+python CommandLine.py --phenodigm --update-cache
+```
+Information will be updated in google cloud directly.
 
 # Generating Phenodigm evidence
+The next step is to run the code to generate the evidence.
+This time there is no need for extra command line flags. 
 ```shell
 cd evidence_datasource_parsers/
 python CommandLine.py --phenodigm
 ```
+The script will go through the SOLR index and access all the documents before transforming these documents into evidence strings.
+There is a threshold for the score which is greater than or equal to 50 for the phenodigm score. 
