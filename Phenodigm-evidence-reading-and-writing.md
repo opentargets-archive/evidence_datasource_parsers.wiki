@@ -65,6 +65,44 @@ This will return the number of documents per entity along with their names:
     "facet_intervals":{},
     "facet_heatmaps":{}}
 }
+
+In October 2018, we connected directly to the IMPC SOLR index to retrieve the data.
+
+```{bash}
+http://www.ebi.ac.uk/mi/impc/solr/phenodigm/select?q=*:*&wt=json&indent=true&rows=0&facet=on&facet.field=type
+```
+
+```json
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":90,
+    "params":{
+      "q":"*:*",
+      "facet.field":"type",
+      "indent":"true",
+      "rows":"0",
+      "wt":"json",
+      "facet":"on"}},
+  "response":{"numFound":7024687,"start":0,"docs":[]
+  },
+  "facet_counts":{
+    "facet_queries":{},
+    "facet_fields":{
+      "type":[
+        "disease_model_summary",6073263,
+        "ontology_ontology",464149,
+        "gene",341121,
+        "mouse_model",42120,
+        "ontology",26625,
+        "gene_gene",26525,
+        "disease",18268,
+        "disease_search",18268,
+        "disease_gene_summary",14348]},
+    "facet_dates":{},
+    "facet_ranges":{}}}
+```
+
 ```
 # Get all the disease models for all or one disease
 This is an example query to return all the disease models for one disease (Carney Complex, type I) with a phenodgim score between [50, 100].
