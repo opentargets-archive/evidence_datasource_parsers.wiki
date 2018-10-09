@@ -65,10 +65,11 @@ This will return the number of documents per entity along with their names:
     "facet_intervals":{},
     "facet_heatmaps":{}}
 }
+```
 
 In October 2018, we connected directly to the IMPC SOLR index to retrieve the data.
 
-```{bash}
+```bash
 http://www.ebi.ac.uk/mi/impc/solr/phenodigm/select?q=*:*&wt=json&indent=true&rows=0&facet=on&facet.field=type
 ```
 
