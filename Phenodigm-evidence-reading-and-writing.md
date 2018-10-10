@@ -104,7 +104,6 @@ http://www.ebi.ac.uk/mi/impc/solr/phenodigm/select?q=*:*&wt=json&indent=true&row
     "facet_ranges":{}}}
 ```
 
-```
 # Get all the disease models for all or one disease
 This is an example query to return all the disease models for one disease (Carney Complex, type I) with a phenodgim score between [50, 100].
 ```shell
@@ -118,6 +117,10 @@ http://localhost:8983/solr/phenodigm/select?q=disease_id:%22OMIM:160980%22%20AND
 If you want to know how many models have a score greater than or equal to 50
 ```shell
 http://localhost:8983/solr/phenodigm/select?q=disease_model_max_norm:[50.0%20TO%20100]&wt=json&indent=true&fq=type:disease_model_summary&start=0&size=20
+```
+If you want to get the gene documents and see how they are structured:
+```shell
+http://www.ebi.ac.uk/mi/impc/solr/phenodigm/select?q=*:*&wt=json&indent=true&fq=type:gene&start=0&size=20
 ```
 
 # Updating the mouse and human gene cache
