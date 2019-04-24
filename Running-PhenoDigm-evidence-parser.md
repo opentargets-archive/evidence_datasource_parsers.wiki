@@ -35,8 +35,8 @@ cd opentargets/evidence_datasource_parsers/
 . phenodigm_venv/bin/set_env_variables.sh
 
 # Update cache
-# NOTE: This is only required once per release, i.e. is not needed if PhenoDigm is rerun
-multiple times in a short period of time
+# NOTE: This is only required once per release, i.e. is not needed if PhenoDigm is
+rerun multiple times in a short period of time
 python3 modules/MouseModels.py --update-cache
 
 # Run PhenoDigm parser
