@@ -20,11 +20,11 @@ Please see the readme in the [solr_phenodigm_1904](https://github.com/opentarget
 Start the machine and connect to it via SSH.
 
 Before you start you may want to change the name of the output JSON by editing `MOUSEMODELS_EVIDENCE_FILENAME` variable in [settings.py](https://github.com/opentargets/evidence_datasource_parsers/blob/solr_phenodigm_1904/settings.py):
-```
+```python3
 MOUSEMODELS_EVIDENCE_FILENAME = 'phenodigm-4-4-2019.json'
 ```
 When you are ready follow these steps:
-```
+```sh
 # Move to installation directory
 cd opentargets/evidence_datasource_parsers/
 
@@ -36,7 +36,7 @@ cd opentargets/evidence_datasource_parsers/
 
 # Update cache
 # NOTE: This is only required once per release, i.e. is not needed if PhenoDigm is
-rerun multiple times in a short period of time
+# rerun multiple times in a short period of time
 python3 modules/MouseModels.py --update-cache
 
 # Run PhenoDigm parser
