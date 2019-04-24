@@ -17,9 +17,15 @@ The PhenoDigm parser has been run both in a MacBook Pro and a Google Cloud machi
 Please see the readme in the [solr_phenodigm_1904](https://github.com/opentargets/evidence_datasource_parsers/tree/solr_phenodigm_1904) repository.
 
 ### Running MouseModels in _ag-phenodigm-1904_ Google Cloud machine
-Start the machine, connect it via SSH and then follow these steps:
+Start the machine and connect to it via SSH.
+
+Before you start you may want to change the name of the output JSON by editing `MOUSEMODELS_EVIDENCE_FILENAME` variable in [settings.py](https://github.com/opentargets/evidence_datasource_parsers/blob/solr_phenodigm_1904/settings.py):
 ```
-# Installation directory
+MOUSEMODELS_EVIDENCE_FILENAME = 'phenodigm-4-4-2019.json'
+```
+When you are ready follow these steps:
+```
+# Move to installation directory
 cd opentargets/evidence_datasource_parsers/
 
 # Activate virtual environment
